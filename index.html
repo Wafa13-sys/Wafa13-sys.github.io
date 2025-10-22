@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran Santri Baru - Ponpes Ibrohimiyyah</title>
+
+  <!-- Font Arabic -->
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #fdfaf3;
+      color: #2f3e46;
+    }
+
+    header {
+      background: #165534;
+      padding: 30px 20px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    header::before {
+      left: 20px;
+    }
+
+    header::after {
+      right: 20px;
+      transform: scaleX(-1);
+    }
+
+    header h1 {
+      font-family: 'Scheherazade New', serif;
+      font-size: 36px;
+      margin: 0;
+      color: #D4AF37;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 300;
+      color: #fff;
+    }
+
+    .container {
+      padding: 30px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #165534;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      border: 2px solid #D4AF37;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #D4AF37;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #c49c2d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background-color: #165534;
+      color: white;
+      position: relative;
+    }
+
+    
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PONDOK PESANTREN TAHFIDZUL QUR'AN</h1>
+  <p>PUTRA IBROHIMIYYAH BRUMBUNG</p>
+  <p>Tahun Ajaran 2025/2026</p>
+</header>
+
+<div class="container">
+  <h2>Formulir Pendaftaran Santri Baru</h2>
+  <form action="https://wa.me/628816657044" method="get" onsubmit="return sendToWhatsApp()">
+    <label for="nama">Nama Lengkap</label>
+    <input type="text" id="nama" required>
+
+    <label for="ttl">Tempat, Tanggal Lahir</label>
+    <input type="text" id="ttl" required>
+
+    <label for="alamat">Alamat Lengkap</label>
+    <textarea id="alamat" rows="3" required></textarea>
+
+    <label for="asal">Asal Sekolah</label>
+    <input type="text" id="asal" required>
+
+    <label for="namaortu">Nama Orang Tua/Wali</label>
+    <input type="text" id="namaortu" required>
+
+    <label for="kontak">No. HP Aktif/WA</label>
+    <inww
+    put type="text" id="kontak" required>
+
+    <button type="submit">Kirim Pendaftaran via WhatsApp</button>
+  </form>
+</div>
+
+<footer>
+  &copy; 2025 PONDOK IBROHIMIYYAH BRUMBUNG
+</footer>
+
+<script>
+  function sendToWhatsApp() {
+    const nama = document.getElementById('nama').value;
+    const ttl = document.getElementById('ttl').value;
+    const alamat = document.getElementById('alamat').value;
+    const asal = document.getElementById('asal').value;
+    const namaortu = document.getElementById('namaortu').value;
+    const kontak = document.getElementById('kontak').value;
+
+    const phone = "628816657044"; // Ganti nomor admin pondok
+    const message = Assalamu'alaikum, saya ingin mendaftar sebagai santri baru:\n\nNama: ${nama}\nTTL: ${ttl}\nAlamat: ${alamat}\nAsal Sekolah: ${asal}\nNama Orang Tua: ${namaortu}\nKontak: ${kontak};
+    const encodedMessage = encodeURIComponent(message);
+    window.open(https://wa.me/${phone}?text=${encodedMessage}, '_blank');
+    return false;
+  }
+</script>
+
+</body>
+</html>

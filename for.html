@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran Santri Baru - Ponpes Ibrohimiyyah</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Background Gradient Animation */
+    body {
+      background: linear-gradient(to bottom, #fca311, #14213d);
+      background-size: 400% 400%;
+      animation: skyTransition 20s ease infinite;
+      position: relative;
+      color: #fff;
+    }
+
+    @keyframes skyTransition {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Silhouette Masjid */
+    .masjid {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 300px;
+      background: url('https://i.ibb.co/2YgYv9F/masjid-siluet.png') no-repeat center bottom;
+      background-size: cover;
+      z-index: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 20px;
+      z-index: 1;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'Scheherazade New', serif;
+      font-size: 36px;
+      color: #FFD700;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      color: #2f3e46;
+      z-index: 1;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      color: #165534;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 15px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background-color: #D4AF37;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #c49c2d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #14213d;
+      color: white;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PONDOK PESANTREN TAHFIDZUL QUR'AN</h1>
+  <p>PUTRA IBROHIMIYYAH BRUMBUNG</p>
+  <p>Tahun Ajaran 2025/2026</p>
+</header>
+
+<div class="container">
+  <h2>Formulir Pendaftaran Santri Baru</h2>
+  <form onsubmit="return sendToWhatsApp()">
+    <label for="nama">Nama Lengkap</label>
+    <input type="text" id="nama" required>
+
+    <label for="ttl">Tempat, Tanggal Lahir</label>
+    <input type="text" id="ttl" required>
+
+    <label for="alamat">Alamat Lengkap</label>
+    <textarea id="alamat" rows="3" required></textarea>
+
+    <label for="asal">Asal Sekolah</label>
+    <input type="text" id="asal" required>
+
+    <label for="namaortu">Nama Orang Tua/Wali</label>
+    <input type="text" id="namaortu" required>
+
+    <label for="kontak">No. HP Aktif/WA</label>
+    <input type="text" id="kontak" required>
+
+    <button type="submit"><i class="fab fa-whatsapp"></i> Kirim via WhatsApp</button>
+  </form>
+</div>
+
+<div class="masjid"></div>
+
+<footer>
+  &copy; 2025 PONDOK IBROHIMIYYAH BRUMBUNG
+</footer>
+
+<script>
+  function sendToWhatsApp() {
+    const nama = document.getElementById('nama').value;
+    const ttl = document.getElementById('ttl').value;
+    const alamat = document.getElementById('alamat').value;
+    const asal = document.getElementById('asal').value;
+    const namaortu = document.getElementById('namaortu').value;
+    const kontak = document.getElementById('kontak').value;
+
+    const phone = "628816657044";
+    const message = `Assalamu'alaikum, saya ingin mendaftar sebagai santri baru:\n\nNama: ${nama}\nTTL: ${ttl}\nAlamat: ${alamat}\nAsal Sekolah: ${asal}\nNama Orang Tua: ${namaortu}\nKontak: ${kontak}`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+    return false;
+  }
+</script>
+
+</body>
+</html>
